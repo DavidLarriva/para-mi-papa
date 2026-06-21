@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Papá ❤️</title>
+
+<!-- Tipografias -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===================== PALETA DE COLORES ===================== */
+:root{
+  --campo:   #1f5132;   /* verde cancha */
+  --campo2:  #2f6b3f;   /* verde claro */
+  --dorado:  #c8a06a;   /* dorado */
+  --gallo:   #9e2b25;   /* rojo cresta de gallo */
+  --crema:   #f4efe6;   /* fondo crema */
+  --tinta:   #2a2a2a;   /* texto oscuro */
+  --papel:   #fbf7ef;   /* papel de carta */
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:'Lato', sans-serif;
+  color:var(--tinta);
+  background:var(--crema);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+
+h1,h2,h3,.serif{ font-family:'Playfair Display', serif; }
+
+/* Lienzo de gallos/balones cayendo (fondo) */
+#lluvia{
+  position:fixed; inset:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+section{ position:relative; z-index:2; }
+
+/* ===================== HERO (portada) ===================== */
+.hero{
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  padding:3rem 2rem 7rem;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(200,160,106,.15), transparent 60%),
+    linear-gradient(160deg, var(--campo) 0%, var(--campo2) 100%);
+  color:#fff;
+}
+.hero-foto{
+  width:170px; height:170px; border-radius:50%;
+  object-fit:cover; border:5px solid var(--dorado);
+  box-shadow:0 12px 35px rgba(0,0,0,.45);
+  margin-bottom:1.4rem;
+  opacity:0; animation:fadeUp .9s ease .1s forwards;
+}
+.hero .saludo{
+  letter-spacing:.4em; text-transform:uppercase;
+  font-size:.8rem; color:var(--dorado);
+  opacity:0; animation:fadeUp .9s ease .3s forwards;
+}
+.hero h1{
+  font-size:clamp(3rem, 12vw, 7rem);
+  font-style:italic; font-weight:700;
+  margin:.3rem 0;
+  text-shadow:0 4px 20px rgba(0,0,0,.35);
+  opacity:0; animation:fadeUp .9s ease .6s forwards;
+}
+.hero .sub{
+  font-size:clamp(1rem,3vw,1.4rem);
+  max-width:600px; color:#f4efe6cc;
+  opacity:0; animation:fadeUp .9s ease .9s forwards;
+}
+.hero .emojis{
+  font-size:2rem; margin-top:1.2rem; letter-spacing:.5rem;
+  opacity:0; animation:fadeUp .9s ease 1.2s forwards;
+}
+.scroll-hint{
+  position:absolute; bottom:30px;
+  font-size:.75rem; letter-spacing:.2em; text-transform:uppercase;
+  color:#ffffffcc;
+  opacity:0; animation:fadeUp .9s ease 1.6s forwards;
+}
+.scroll-hint .arrow{ display:block; font-size:1.5rem; animation:bounce 1.6s infinite; }
+
+/* ===================== TÍTULOS DE SECCIÓN ===================== */
+.titulo{
+  text-align:center; margin-bottom:2.5rem;
+}
+.titulo h2{
+  font-size:clamp(2rem,6vw,3rem);
+  font-style:italic; color:var(--campo);
+}
+.titulo .linea{
+  width:70px; height:3px; background:var(--dorado);
+  margin:1rem auto 0; border-radius:2px;
+}
+
+/* ===================== FOTO PRINCIPAL ===================== */
+.foto-principal{
+  padding:6rem 1.5rem; text-align:center;
+}
+.marco{
+  display:inline-block; padding:14px;
+  background:#fff; border:2px solid var(--dorado);
+  box-shadow:0 20px 50px rgba(0,0,0,.18);
+  max-width:480px; width:100%;
+}
+.marco img{ width:100%; display:block; }
+.foto-principal .pie{
+  margin-top:1.5rem; font-style:italic;
+  color:var(--gallo); font-size:1.2rem;
+}
+
+/* ===================== FRASES / TARJETAS ===================== */
+.frases{ padding:5rem 1.5rem; background:#fff; }
+.frases-grid{
+  max-width:1000px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.5rem;
+}
+.tarjeta{
+  background:var(--crema); border-radius:14px;
+  padding:2rem 1.5rem; text-align:center;
+  border-top:4px solid var(--dorado);
+  box-shadow:0 8px 25px rgba(0,0,0,.06);
+  transition:transform .3s ease;
+}
+.tarjeta:hover{ transform:translateY(-6px); }
+.tarjeta .icono{ font-size:2.2rem; }
+.tarjeta p{ margin-top:.8rem; font-style:italic; color:var(--tinta); }
+
+/* ===================== GALERÍA ===================== */
+.galeria{ padding:5rem 1.5rem; }
+.galeria-grid{
+  max-width:1000px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:12px;
+}
+.galeria-grid .item{
+  position:relative; overflow:hidden; border-radius:10px;
+  aspect-ratio:1/1; cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+.galeria-grid .item img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .5s ease;
+}
+.galeria-grid .item:hover img{ transform:scale(1.08); }
+.galeria-grid .item .etiqueta{
+  position:absolute; bottom:0; left:0; right:0;
+  background:linear-gradient(transparent, rgba(0,0,0,.7));
+  color:#fff; padding:1.5rem .8rem .6rem;
+  font-size:.85rem; opacity:0; transition:opacity .3s;
+}
+.galeria-grid .item:hover .etiqueta{ opacity:1; }
+
+/* ===================== RECUERDOS ===================== */
+.recuerdos{ padding:5rem 1.5rem; background:#fff; }
+.recuerdo{
+  max-width:620px; margin:0 auto 2rem;
+  background:var(--crema);
+  border-left:4px solid var(--dorado);
+  border-radius:0 12px 12px 0;
+  padding:1.8rem 2rem;
+  box-shadow:0 8px 22px rgba(0,0,0,.06);
+}
+.recuerdo .num{
+  font-family:'Playfair Display',serif; font-size:2.6rem;
+  color:var(--dorado); font-style:italic; line-height:1;
+}
+.recuerdo .texto h3{ font-size:1.5rem; color:var(--campo); margin:.2rem 0 .5rem; }
+
+/* ===================== VERSÍCULO ===================== */
+.versiculo{
+  padding:6rem 1.5rem; text-align:center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(200,160,106,.18), transparent 55%),
+    var(--crema);
+}
+.versiculo .caja{
+  max-width:680px; margin:0 auto;
+  background:var(--papel);
+  border:1px solid #e7ddc8;
+  border-radius:10px;
+  padding:clamp(2.2rem,6vw,3.5rem);
+  box-shadow:0 18px 45px rgba(0,0,0,.12);
+  position:relative;
+}
+.versiculo .paloma{ font-size:2.6rem; }
+.versiculo .texto{
+  font-family:'Playfair Display',serif;
+  font-style:italic; font-size:clamp(1.3rem,4vw,1.9rem);
+  color:var(--campo); line-height:1.5;
+  margin:1.2rem 0;
+}
+.versiculo .cita{
+  letter-spacing:.15em; text-transform:uppercase;
+  font-size:.85rem; color:var(--gallo); font-weight:700;
+}
+.versiculo .deco{
+  width:60px; height:2px; background:var(--dorado);
+  margin:1.5rem auto 0; border-radius:2px;
+}
+
+/* ===================== CARTA ===================== */
+.carta-seccion{
+  padding:6rem 1.5rem;
+  background:linear-gradient(160deg, var(--campo) 0%, var(--campo2) 100%);
+}
+.carta{
+  max-width:640px; margin:0 auto;
+  background:var(--papel);
+  padding:clamp(2rem,6vw,4rem);
+  border-radius:6px;
+  box-shadow:0 30px 60px rgba(0,0,0,.35);
+  position:relative;
+  background-image:repeating-linear-gradient(transparent, transparent 31px, #e7ddc8 32px);
+  line-height:32px;
+}
+.carta h2{
+  font-size:2rem; color:var(--gallo);
+  font-style:italic; margin-bottom:1.5rem;
+}
+.carta p{ margin-bottom:1.2rem; }
+.carta .firma{
+  text-align:right; font-style:italic;
+  font-size:1.3rem; color:var(--campo);
+  margin-top:2rem;
+}
+
+/* ===================== MENSAJE FINAL ===================== */
+.final{
+  padding:7rem 1.5rem; text-align:center;
+  background:var(--crema);
+}
+.final .icono{
+  font-size:4rem; display:inline-block;
+  animation:pulse 2.5s ease-in-out infinite;
+}
+.final h2{
+  font-size:clamp(2rem,7vw,3.5rem);
+  font-style:italic; color:var(--campo);
+  margin:1rem 0;
+}
+.final p{ max-width:500px; margin:0 auto; font-size:1.15rem; }
+
+/* ===================== FOOTER ===================== */
+footer{
+  background:var(--tinta); color:#ffffff99;
+  text-align:center; padding:2rem 1rem;
+  font-size:.85rem; position:relative; z-index:2;
+}
+
+/* ===================== BOTÓN DE MÚSICA ===================== */
+#btnMusica{
+  position:fixed; bottom:22px; right:22px; z-index:50;
+  width:56px; height:56px; border-radius:50%;
+  border:none; cursor:pointer;
+  background:var(--gallo); color:#fff;
+  font-size:1.4rem;
+  box-shadow:0 6px 20px rgba(0,0,0,.3);
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .2s;
+}
+#btnMusica:hover{ transform:scale(1.1); }
+#btnMusica.sonando::after{
+  content:''; position:absolute; inset:-6px;
+  border-radius:50%; border:2px solid var(--gallo);
+  animation:musicRing 1.5s ease-out infinite;
+}
+
+/* Modal para activar la música */
+#modalMusica{
+  position:fixed; inset:0; z-index:100;
+  background:rgba(0,0,0,.75);
+  display:none; align-items:center; justify-content:center;
+  padding:1.5rem;
+}
+#modalMusica.show{ display:flex; }
+#modalMusica .caja{
+  background:var(--papel); border-radius:16px;
+  padding:2.5rem 2rem; text-align:center; max-width:340px;
+}
+#modalMusica .caja .icono{ font-size:3rem; }
+#modalMusica .caja h3{ color:var(--campo); margin:.8rem 0; font-size:1.4rem; }
+#modalMusica .caja button{
+  margin-top:1.2rem; padding:.8rem 2rem;
+  background:var(--gallo); color:#fff; border:none;
+  border-radius:30px; font-size:1rem; cursor:pointer;
+  font-family:'Lato',sans-serif;
+}
+
+/* ===================== LIGHTBOX (foto grande) ===================== */
+#lightbox{
+  position:fixed; inset:0; z-index:90;
+  background:rgba(0,0,0,.9);
+  display:none; align-items:center; justify-content:center;
+  padding:2rem;
+}
+#lightbox.open{ display:flex; }
+#lightbox img{ max-width:90%; max-height:85vh; border-radius:8px; }
+#lightbox .cerrar{
+  position:absolute; top:20px; right:28px;
+  color:#fff; font-size:2.5rem; cursor:pointer;
+}
+
+/* ===================== ANIMACIONES ===================== */
+@keyframes fadeUp{ from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);} }
+@keyframes bounce{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+@keyframes pulse{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.12);} }
+@keyframes musicRing{ from{transform:scale(1);opacity:.8;} to{transform:scale(1.6);opacity:0;} }
+
+/* Aparecer al hacer scroll */
+.reveal{ opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease; }
+.reveal.visible{ opacity:1; transform:translateY(0); }
+
+/* ===================== RESPONSIVE (celular) ===================== */
+@media(max-width:620px){
+  .recuerdo{ flex-direction:column !important; gap:1rem; text-align:center; }
+  .carta{ line-height:30px; background-image:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Fondo animado: gallos y balones cayendo -->
+<canvas id="lluvia"></canvas>
+
+<!-- ======================= HERO / PORTADA ======================= -->
+<section class="hero">
+  <!-- 📸 LA FOTO también aparece aquí arriba (redonda) → fotos/foto.jpg -->
+  <img class="hero-foto" src="fotos/foto.jpg" alt="Con mi papá" onerror="placeholder(this,'📷')">
+  <p class="saludo">Feliz Día del Padre</p>
+  <!-- ✏️ TEXTO: cambia el nombre o la palabra principal -->
+  <h1>Papá</h1>
+  <!-- ✏️ TEXTO: subtítulo -->
+  <p class="sub">Para el hombre más luchador que conozco. ¡Feliz día!</p>
+  <div class="emojis">🐓 ⚽ ❤️</div>
+  <div class="scroll-hint">
+    Desliza
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<!-- ======================= FOTO PRINCIPAL ======================= -->
+<section class="foto-principal reveal">
+  <div class="marco">
+    <!-- 📸 LA ÚNICA FOTO → fotos/foto.jpg (de niño con tu papá) -->
+    <img src="fotos/foto.jpg" alt="De niño con mi papá" onerror="placeholder(this,'📷 Tu foto aquí')">
+  </div>
+  <!-- ✏️ TEXTO: pie de foto -->
+  <p class="pie">Desde niño ud guió mis pasos.</p>
+</section>
+
+<!-- ======================= FRASES ======================= -->
+<section class="frases">
+  <div class="titulo reveal">
+    <h2>Lo que admiro de ud</h2>
+    <div class="linea"></div>
+  </div>
+  <div class="frases-grid">
+    <!-- ✏️ TEXTO: puedes cambiar iconos y frases -->
+    <div class="tarjeta reveal"><div class="icono">🐓</div><p>"Con garra como un buen gallo."</p></div>
+    <div class="tarjeta reveal"><div class="icono">⚽</div><p>"Sencillo para disfrutar de la vida"</p></div>
+    <div class="tarjeta reveal"><div class="icono">💪</div><p>"Fuerza de buey incansable."</p></div>
+    <div class="tarjeta reveal"><div class="icono">❤️</div><p>"Gracias por apoyarme y acolitarme en todo."</p></div>
+  </div>
+</section>
+
+<!-- ======================= VERSÍCULO ======================= -->
+<section class="versiculo">
+  <div class="caja reveal">
+    <div class="paloma">🕊️</div>
+    <!-- ✏️ TEXTO: cambia el versículo si prefieres otro (te dejé opciones en el chat) -->
+    <p class="texto">"El hombre de bien deja herencia a los hijos de sus hijos."</p>
+    <p class="cita">— Proverbios 13:22</p>
+    <div class="deco"></div>
+  </div>
+</section>
+
+<!-- ======================= CARTA ======================= -->
+<section class="carta-seccion">
+  <div class="carta reveal">
+    <h2>Querido papá,</h2>
+    <!-- ✏️ TEXTO: aquí va tu carta, párrafo por párrafo -->
+    <p>Quería tomarme un momento para dedicarle unas palabras, quiero agradecerle cada sacrificio que hace por mí.</p>
+    <p>Gracias por estar para mí en los momentos más difíciles y ser un apoyo y sustento en esta familia. Gracias por su sencillez y por su fuerza, pero sobre todo gracias por enseñarme que la vida se trata de disfrutar y ser feliz, independientemente de todos los problemas, gracias por sostenerme en mis errores y en mis aprendizajes y por tantas cosas que hace por mi como llevarme a la U aunque esté cansado, por traerme comida o por simplemente estar presente, siempre voy a llevar en mi corazón todo lo que hace por mi.</p>
+    <p>Le quiero mucho, pa.</p>
+    <p class="firma">Con cariño, su hijo David. ❤️</p>
+  </div>
+</section>
+
+<!-- ======================= MENSAJE FINAL ======================= -->
+<section class="final reveal">
+  <div class="icono">🐓</div>
+  <!-- ✏️ TEXTO -->
+  <h2>Feliz Día, Papá</h2>
+  <p>Gracias por ser mi ejemplo. Que Dios le dé muchos años más de vida.</p>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer>
+  Hecho con ❤️ para mi querido viejo· 2026
+</footer>
+
+<!-- ======================= BOTÓN Y MODAL DE MÚSICA ======================= -->
+<button id="btnMusica" title="Música">♫</button>
+
+<div id="modalMusica">
+  <div class="caja">
+    <div class="icono">🎵</div>
+    <h3>Una canción para ti</h3>
+    <p>Toca el botón para escuchar la música mientras lees.</p>
+    <button id="btnActivar">▶ Reproducir</button>
+  </div>
+</div>
+
+<!-- 🎵 MÚSICA → musica/cancion.mp3 -->
+<audio id="audio" loop>
+  <source src="musica/cancion.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Lightbox -->
+<div id="lightbox"><span class="cerrar">&times;</span><img src="" alt=""></div>
+
+<script>
+/* ===== Placeholder cuando falta una foto ===== */
+function placeholder(img, texto){
+  img.onerror = null;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'>
+    <rect width='100%' height='100%' fill='#e8e0d0'/>
+    <text x='50%' y='50%' font-family='sans-serif' font-size='34'
+      fill='#9e8b6a' text-anchor='middle' dominant-baseline='middle'>${texto}</text>
+  </svg>`;
+  img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+}
+
+/* ===== Fondo animado: gallos 🐓 y balones ⚽ cayendo ===== */
+(function(){
+  const c = document.getElementById('lluvia');
+  const ctx = c.getContext('2d');
+  let w, h, items = [];
+  const emojis = ['🐓','⚽','🪶'];
+  function resize(){ w = c.width = innerWidth; h = c.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+  function nuevo(){
+    return { x:Math.random()*w, y:-40, s:18+Math.random()*22,
+             v:0.6+Math.random()*1.2, a:Math.random()*Math.PI,
+             giro:(Math.random()-.5)*0.02,
+             e:emojis[Math.floor(Math.random()*emojis.length)] };
+  }
+  for(let i=0;i<14;i++){ const it=nuevo(); it.y=Math.random()*h; items.push(it); }
+  function dibujar(){
+    ctx.clearRect(0,0,w,h);
+    items.forEach(it=>{
+      it.y += it.v; it.a += it.giro; it.x += Math.sin(it.a)*0.6;
+      if(it.y > h+40){ Object.assign(it, nuevo()); }
+      ctx.save();
+      ctx.globalAlpha = .55;
+      ctx.translate(it.x, it.y); ctx.rotate(Math.sin(it.a)*0.3);
+      ctx.font = it.s + 'px serif'; ctx.textAlign='center';
+      ctx.fillText(it.e, 0, 0);
+      ctx.restore();
+    });
+    requestAnimationFrame(dibujar);
+  }
+  dibujar();
+})();
+
+/* ===== Aparecer al hacer scroll ===== */
+(function(){
+  const obs = new IntersectionObserver((entradas)=>{
+    entradas.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target);} });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+})();
+
+/* ===== Música (se reproduce sola) ===== */
+(function(){
+  const audio = document.getElementById('audio');
+  const btn = document.getElementById('btnMusica');
+  const modal = document.getElementById('modalMusica');
+  const btnActivar = document.getElementById('btnActivar');
+  audio.volume = 0.6;
+
+  const eventos = ['click','touchstart','scroll','keydown'];
+
+  function actualizarBoton(){
+    if(audio.paused){ btn.classList.remove('sonando'); btn.textContent='♫'; }
+    else{ btn.classList.add('sonando'); btn.textContent='❚❚'; }
+  }
+
+  function reproducir(){
+    return audio.play().then(()=>{
+      modal.classList.remove('show');
+      actualizarBoton();
+    }).catch(()=>{});
+  }
+
+  function arrancarConGesto(){
+    reproducir();
+    if(!audio.paused){ quitarGestos(); }
+  }
+  function ponerGestos(){ eventos.forEach(ev=>document.addEventListener(ev, arrancarConGesto, {passive:true})); }
+  function quitarGestos(){ eventos.forEach(ev=>document.removeEventListener(ev, arrancarConGesto)); }
+
+  // 1) Intentar reproducir sola al abrir la página
+  reproducir().then(()=>{
+    // 2) Si el navegador la bloqueó, arrancar en cuanto el usuario
+    //    toque o desplace la página (sin tener que pulsar nada).
+    if(audio.paused){ ponerGestos(); modal.classList.add('show'); }
+  });
+
+  btnActivar.addEventListener('click', reproducir);
+
+  btn.addEventListener('click', ()=>{
+    if(audio.paused){ reproducir(); }
+    else{ audio.pause(); actualizarBoton(); }
+  });
+})();
+
+/* ===== Lightbox (ver fotos en grande) ===== */
+(function(){
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('.galeria-grid .item img').forEach(img=>{
+    img.parentElement.addEventListener('click', ()=>{
+      lbImg.src = img.src; lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', ()=> lb.classList.remove('open'));
+})();
+</script>
+</body>
+</html>
